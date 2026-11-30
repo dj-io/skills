@@ -14,7 +14,8 @@
  * - Slots: a line holding only `__SLOT_NAME__` is replaced by every layer's lines for that slot, indented
  *   to match, or removed when no layer fills it.
  * - `__APP_NAME__` and `__CONVENTIONS__` are filled everywhere. The conventions are the rules.md files of
- *   the skills listed in the recipe's conventions.json, in order.
+ *   the skills listed in the recipe's conventions.json, in order, read from sibling skill folders. Those
+ *   skills must be installed beside this one.
  */
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
@@ -81,7 +82,8 @@ function loadRecipe({ recipe, layers }) {
     .filter((entry) => entry.includes('+') && entry.split('+').every((part) => layers.includes(part)))
     .sort()
     .map((name) => ({ ...loadOverlay(dir, name), parts: name.split('+') }));
-  return { name: recipe, dir, layers: chosen, combos, overlays: [...chosen, ...combos] };
+  const conventions = readConventions(dir);
+  return { name: recipe, dir, layers: chosen, combos, overlays: [...chosen, ...combos], conventions };
 }
 
 function loadOverlay(recipeDir, name) {
@@ -133,7 +135,7 @@ function renameDotfiles(target) {
 }
 
 function fillPlaceholders(recipe, { name, target }) {
-  const conventions = readConventions(recipe);
+  const { conventions } = recipe;
   const slots = collectSlots(recipe);
   const used = new Set();
   for (const file of listFiles(target)) {
@@ -148,13 +150,15 @@ function fillPlaceholders(recipe, { name, target }) {
   if (unused.length) fail(`layers fill slots no template has: ${unused.join(', ')}`);
 }
 
-function readConventions(recipe) {
-  const listPath = path.join(recipe.dir, 'conventions.json');
+function readConventions(recipeDir) {
+  const listPath = path.join(recipeDir, 'conventions.json');
   const skills = existsSync(listPath) ? JSON.parse(readFileSync(listPath, 'utf8')) : [];
   return skills
     .map((skill) => {
       const rulesPath = path.join(SKILLS_ROOT, skill, 'rules.md');
-      if (!existsSync(rulesPath)) fail(`conventions.json names "${skill}", but ${rulesPath} does not exist`);
+      if (!existsSync(rulesPath)) {
+        fail(`this recipe needs the "${skill}" skill installed next to scaffold, and ${rulesPath} does not exist`);
+      }
       return readFileSync(rulesPath, 'utf8').trim();
     })
     .join('\n\n');

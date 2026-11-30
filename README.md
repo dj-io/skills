@@ -39,9 +39,17 @@ DJ's opinionated skills for Claude Code, in the spirit of gstack and pstack. Rec
 
 To pick up a new version, run `/plugin marketplace update dstack`.
 
-### Cursor
+### Cursor and other agents
 
-Cursor has no install-from-URL for individual users. Use whichever route fits:
+[skills.sh](https://skills.sh) copies the skills into your project as editable files, for Cursor, Codex, OpenCode, Windsurf and others:
+
+```bash
+npx skills@latest add dj-io/dstack -a cursor
+```
+
+Omit `-a` to pick the agent. Install `scaffold` together with the conventions skills (`typescript-conventions`, `nextjs-conventions`, `python-conventions`, `fastapi-conventions`): it copies their rules into each new project. Update with `npx skills@latest update`. Use one install route per agent, or you get every skill twice.
+
+Cursor can also load dstack as a plugin:
 
 - **Local:** clone into Cursor's local plugins folder, then run **Developer: Reload Window**. dstack then shows up under Customize.
 

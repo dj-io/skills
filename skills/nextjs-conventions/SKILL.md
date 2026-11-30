@@ -5,7 +5,7 @@ description: DJ's Next.js code conventions, built on typescript-conventions. Cov
 
 # Next.js conventions
 
-Read `../typescript-conventions/rules.md` first, then `rules.md` in this folder, both in full, before writing code. These rules build on the TypeScript ones.
+Call the Skill tool with "typescript-conventions" first, then read `rules.md` in this folder in full, before writing code. These rules build on the TypeScript ones.
 
 Projects scaffolded by dstack carry both sets in their `AGENTS.md`, along with lint rules and rule tests that enforce the ones marked **(lint)**. Run `pnpm lint` after each change rather than checking those rules by eye.
 

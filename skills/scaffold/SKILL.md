@@ -41,7 +41,7 @@ Use the harness's question tool (AskUserQuestion in Claude Code, AskQuestion in 
 
 ## 3. Run the recipe
 
-Read `recipes/<recipe>.md` in full and follow it. For each chosen layer, read `layers/<recipe>-<layer>.md` in full. Before writing any code, read the conventions skills listed in `templates/<recipe>/conventions.json`, in order.
+Read `recipes/<recipe>.md` in full and follow it. For each chosen layer, read `layers/<recipe>-<layer>.md` in full. Before writing any code, call the Skill tool with the last skill listed in `templates/<recipe>/conventions.json` (the framework one, which loads the language one).
 
 ## 4. Verify
 

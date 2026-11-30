@@ -15,10 +15,10 @@ So the skill asks one question: can a developer tell what this file does, and ho
 
 ## 1. Load the standard
 
-Read the conventions for the target's language in full, relative to this skill's folder:
+Load the conventions for the target's language by calling the Skill tool with one of these. The framework skills load their language's rules themselves.
 
-- TypeScript: `../typescript-conventions/rules.md`, plus `../nextjs-conventions/rules.md` in a Next.js project.
-- Python: `../python-conventions/rules.md`, plus `../fastapi-conventions/rules.md` in a FastAPI project. In Python, "the surface" is a module's public class and its public methods.
+- TypeScript: "nextjs-conventions" in a Next.js project, otherwise "typescript-conventions".
+- Python: "fastapi-conventions" in a FastAPI project, otherwise "python-conventions". In Python, "the surface" is a module's public class and its public methods.
 
 Every finding cites the rule it breaks, or says plainly that no rule covers it yet.
 

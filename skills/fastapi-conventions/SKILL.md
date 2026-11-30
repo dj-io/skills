@@ -5,7 +5,7 @@ description: DJ's FastAPI conventions, built on python-conventions and drawn fro
 
 # FastAPI conventions
 
-Read `../python-conventions/rules.md` first, then `rules.md` in this folder, both in full, before writing code. These rules build on the Python ones.
+Call the Skill tool with "python-conventions" first, then read `rules.md` in this folder in full, before writing code. These rules build on the Python ones.
 
 Projects scaffolded by dstack carry both sets in their `AGENTS.md`, along with guard tests and lint settings that enforce the ones marked **(guard)** or **(lint)**. Run `make verify` after each change rather than checking those rules by eye.
 

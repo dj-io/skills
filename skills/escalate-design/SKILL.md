@@ -21,7 +21,7 @@ A design skill, not a review. Use it after `/dstack:staff-assessment` or `/dstac
 4. **The merge bar.** Option 3 branches once, at a typed boundary. After that the hot path is a map plus methods: polymorphism, or a tagged union whose variants carry their own behaviour (TypeScript discriminated unions with a handler per variant, Python frozen dataclasses with methods). No mini-interpreter over wire JSON in the adapt step.
 5. **Ask mode by default.** Give full sketches and wiring. Implement only when the user explicitly asks.
 
-Every option still follows the project's conventions. Read them first: `../typescript-conventions/rules.md` or `../python-conventions/rules.md`, relative to this skill's folder, plus the framework file if one applies.
+Every option still follows the project's conventions. Load them first by calling the Skill tool with "nextjs-conventions", "typescript-conventions", "fastapi-conventions" or "python-conventions", whichever fits the code.
 
 ## Output
 
