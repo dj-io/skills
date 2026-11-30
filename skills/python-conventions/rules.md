@@ -1,6 +1,8 @@
 ## Python conventions
 
-### Shape: a feature is a folder
+Two principles sit under every rule here. The **Unix philosophy**: each class does one job well, and larger behaviour comes from composing small classes. The **single-responsibility principle**, applied per module: a module has one public class and one reason to change.
+
+### Shape: package by feature
 
 - A feature is a directory named for what it does. Its entry module holds one class, and that class only constructs the classes that own the logic.
 - Classes own behaviour. No module-level functions or lambdas. **(guard)**

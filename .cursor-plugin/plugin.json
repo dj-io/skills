@@ -6,7 +6,7 @@
   "author": { "name": "dj" },
   "repository": "https://github.com/dj-io/dstack",
   "license": "MIT",
-  "keywords": ["scaffold", "nextjs", "stylex", "conventions", "fdd"],
+  "keywords": ["scaffold", "nextjs", "stylex", "conventions", "fastapi", "python", "package-by-feature"],
   "category": "developer-tools",
   "skills": "./skills/"
 }

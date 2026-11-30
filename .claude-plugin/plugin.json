@@ -4,5 +4,5 @@
   "description": "DJ's opinionated skills for starting and building projects: recipes, conventions, and the lint rules that enforce them.",
   "author": { "name": "dj" },
   "license": "MIT",
-  "keywords": ["scaffold", "nextjs", "stylex", "conventions", "fdd"]
+  "keywords": ["scaffold", "nextjs", "stylex", "conventions", "fastapi", "python", "package-by-feature"]
 }

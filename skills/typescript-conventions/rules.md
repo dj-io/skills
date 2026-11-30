@@ -1,5 +1,7 @@
 ## TypeScript conventions
 
+Two principles sit under every rule here. The **Unix philosophy**: each module does one job well, and larger behaviour comes from composing small modules. The **single-responsibility principle**, applied per file: a file has one reason to change.
+
 ### Files: one thing each
 
 - One module-level export per file: a component, function, class or constant. Types may sit beside it. **(lint)**

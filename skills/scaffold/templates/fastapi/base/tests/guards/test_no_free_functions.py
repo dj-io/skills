@@ -33,7 +33,12 @@ def test_app_has_no_free_functions() -> None:
 
 @pytest.mark.parametrize(
     "source",
-    ["def run():\n    return 1\n", "async def run():\n    return 1\n", "run = lambda: 1\n"],
+    [
+        "def run():\n    return 1\n",
+        "async def run():\n    return 1\n",
+        "run = lambda: 1\n",
+        "def outer():\n    def inner():\n        return 1\n",
+    ],
 )
 def test_free_function_is_reported(source: str, tmp_path: Path) -> None:
     path = tmp_path / "sample.py"

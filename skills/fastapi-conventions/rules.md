@@ -7,9 +7,9 @@ These build on the Python conventions above.
 - `app/main.py` is the composition root. It builds settings, the database and each router once, and wires them together. It's the only module that constructs shared dependencies.
 - `app/api.py` builds the FastAPI app: lifespan, middleware and routers.
 - `app/core/` holds shared infrastructure: settings, the database, the table base and, when present, auth.
-- `app/<feature>/` is one feature. Its entry is `router.py`, a class whose `__new__` returns the feature's `APIRouter`, built from the classes that own the work.
+- `app/<feature>/` is one feature (package by feature). Its entry is `router.py`, an `APIRouter` subclass that builds its routes from the classes that own the work.
 - `app/graphql/`, when present, composes every feature's Strawberry types into one schema.
-- Imports flow one way: `app/main.py`, `app/api.py` and `app/graphql/` → features → `app/core/`. A feature never imports another feature. **(guard)**
+- Imports flow one way: `app/main.py`, `app/api.py` and `app/graphql/` → features → `app/core/`. A feature never imports another feature (the dependency rule). **(guard)**
 - `migrations/` holds Alembic revisions. Every table change ships with one.
 
 ### Routes

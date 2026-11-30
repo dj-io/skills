@@ -1,6 +1,6 @@
 ---
 name: nextjs-conventions
-description: DJ's Next.js code conventions, built on typescript-conventions. Covers the feature-driven layout under src/<feature>, one-way imports, entry components that compose named children, and named components over raw elements. Apply when writing, moving or reviewing code in a Next.js project, especially one whose dstack.json says "recipe": "nextjs".
+description: DJ's Next.js code conventions, built on typescript-conventions. Covers the package-by-feature layout under src/<feature>, one-way imports, entry components that compose named children, and named components over raw elements. Apply when writing, moving or reviewing code in a Next.js project, especially one whose dstack.json says "recipe": "nextjs".
 ---
 
 # Next.js conventions
