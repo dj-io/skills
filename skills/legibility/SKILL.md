@@ -26,7 +26,7 @@ Every finding cites the rule it breaks, or says plainly that no rule covers it y
 
 - For a folder, start from its entry: the file other code imports, or the script that runs. Follow imports inward, but stay inside the target.
 - For each file, record its export, its private top-level helpers, its module-level constants and state, and what it imports.
-- If the project has the dstack checks, run them and take their output as given: `pnpm lint` when `eslint/rules/export-first.mjs` exists, `make verify` when `tests/guards/` exists. Spend your judgment on what they can't see.
+- If the project was created with `/scaffold`, run them and take their output as given: `pnpm lint` when `eslint/rules/export-first.mjs` exists, `make verify` when `tests/guards/` exists. Spend your judgment on what they can't see.
 
 ## 3. Work out the job from the outside
 
@@ -80,4 +80,4 @@ The verdict comes from step 3:
 - **Partly legible:** the job is clear from the surface, but the steps aren't, or the body does more than the surface says.
 - **Opaque:** you can't state the job from the surface.
 
-End by asking whether to apply the proposed shape. Apply it only on a yes. If the main finding is control flow or a decision made twice, offer `/dstack:escalate-design` instead. If the code reads fine but you suspect correctness problems (concurrency, retries, errors), offer `/dstack:staff-assessment`.
+End by asking whether to apply the proposed shape. Apply it only on a yes. If the main finding is control flow or a decision made twice, offer `/escalate-design` instead. If the code reads fine but you suspect correctness problems (concurrency, retries, errors), offer `/staff-assessment`.

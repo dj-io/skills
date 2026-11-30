@@ -1,6 +1,6 @@
 ---
 name: scaffold
-description: Start a new project from a dstack recipe (Next.js sites, FastAPI APIs), with the conventions, lint rules and guard tests wired in. Use for /scaffold or requests to start, bootstrap or set up a new site, landing page, docs site, API or backend.
+description: Start a new project from a recipe (Next.js sites, FastAPI APIs), with the conventions, lint rules and guard tests wired in. Use for /scaffold or requests to start, bootstrap or set up a new site, landing page, docs site, API or backend.
 disable-model-invocation: true
 argument-hint: "<what you're building> [name] [folder]"
 ---
@@ -26,7 +26,7 @@ Settle these from the request before doing anything:
 - **Name.** A slug of lowercase letters, digits and dashes. Take it from the request, else from the target folder.
 - **Target folder.** Use the one given. If none is given and the current folder is empty, use it. Otherwise ask (step 2).
 - **Layers.** Each recipe has a table of layers. Pick by the signals it lists, or by the answers to its questions.
-- **User defaults.** Read `~/.claude/rules/dstack.md` (Claude Code) or `~/.cursor/rules/dstack.mdc` (Cursor), whichever exists. Each `key: value` line overrides the recipe default of the same name. A missing line means the recipe default.
+- **User defaults.** Read `~/.claude/rules/dj-skills.md` (Claude Code) or `~/.cursor/rules/dj-skills.mdc` (Cursor), whichever exists. Each `key: value` line overrides the recipe default of the same name. A missing line means the recipe default.
 
 ## 2. Ask only at real forks
 

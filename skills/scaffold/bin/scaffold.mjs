@@ -193,7 +193,7 @@ function writeRecord(recipe, { target }) {
     layers: recipe.layers.map((layer) => layer.name),
     scaffoldedAt: new Date().toISOString().slice(0, 10),
   };
-  writeFileSync(path.join(target, 'dstack.json'), `${JSON.stringify(record, null, 2)}\n`);
+  writeFileSync(path.join(target, 'scaffold.json'), `${JSON.stringify(record, null, 2)}\n`);
 }
 
 function listFiles(dir, prefix = '') {

@@ -9,11 +9,11 @@ argument-hint: "<file, folder or component>"
 
 Run a staff-level assessment of the component the user points at. The bar is the **"other devs will laugh at me"** test: would a staff engineer reviewing this approve it, or wince?
 
-This is about hygiene, correctness under real conditions, and implementation quality. For whether a developer can read the code from its surface, use `/dstack:legibility` instead. The two often find different things.
+This is about hygiene, correctness under real conditions, and implementation quality. For whether a developer can read the code from its surface, use `/legibility` instead. The two often find different things.
 
 ## 1. Load the standard
 
-Load the conventions for the component's language by calling the Skill tool with one of: "nextjs-conventions" (Next.js), "typescript-conventions" (other TypeScript), "fastapi-conventions" (FastAPI) or "python-conventions" (other Python). The framework skills load their language's rules themselves. If the project has dstack checks, run them (`pnpm lint`, or `make verify`) and take their output as given.
+Load the conventions for the component's language by calling the Skill tool with one of: "nextjs-conventions" (Next.js), "typescript-conventions" (other TypeScript), "fastapi-conventions" (FastAPI) or "python-conventions" (other Python). The framework skills load their language's rules themselves. If the project was created with `/scaffold`, run them (`pnpm lint`, or `make verify`) and take their output as given.
 
 ## 2. Work out how it works
 
@@ -45,7 +45,7 @@ Check each gate. A hit names the file and line and says what actually goes wrong
 
 ## Next step
 
-- If the main smell is control flow, dual ownership, or a second pass over data an earlier step already classified, offer `/dstack:escalate-design`: three designs, each better than the last.
-- If the main smell is that nobody can tell what the code does from its surface, offer `/dstack:legibility`.
+- If the main smell is control flow, dual ownership, or a second pass over data an earlier step already classified, offer `/escalate-design`: three designs, each better than the last.
+- If the main smell is that nobody can tell what the code does from its surface, offer `/legibility`.
 
 Don't change code unless the user asks after reading the report.

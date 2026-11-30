@@ -45,7 +45,7 @@ With `graphql` and `auth` together, the `auth+graphql` combination also adds the
 6. Do each layer's steps.
 7. `make verify` must pass. It runs ruff, mypy and pytest.
 8. Boot it: `docker compose up -d --build`, then `curl localhost:8000/health`. If the host ports are taken, set `DB_PORT` and `API_PORT` in `.env`. Run `docker compose down` when done.
-9. `git init && git add -A && git commit -m "Scaffold <name> with dstack fastapi"`
+9. `git init && git add -A && git commit -m "Scaffold <name> from the fastapi recipe"`
 
 ## What the template gives you
 

@@ -9,7 +9,7 @@ Fixed. Don't ask about these.
 - Next.js App Router, built with Turbopack and SWC
 - StyleX compiled by `@stylexswc` (Rust/SWC, no Babel)
 - Base UI for interactive primitives
-- TypeScript, ESLint with the dstack rules, Vitest, pnpm
+- TypeScript, ESLint with the convention rules, Vitest, pnpm
 
 ## Layers
 
@@ -29,7 +29,7 @@ A marketing or landing site with neither signal gets the base only.
 4. For each feature the request names, add `src/<feature>/` with one entry component and a route in `src/app/` that renders it. Don't add features the request didn't name.
 5. Do each layer's steps.
 6. `pnpm verify` must pass. It runs typecheck, lint, tests and build.
-7. `git init && git add -A && git commit -m "Scaffold <name> with dstack nextjs"`
+7. `git init && git add -A && git commit -m "Scaffold <name> from the nextjs recipe"`
 
 ## What the template gives you
 
@@ -43,7 +43,7 @@ eslint/           local rules: one-export-per-file, export-first, max-module-hel
 tests/rules/      one test per enforced rule, linting samples through the real config
 AGENTS.md         typescript-conventions + nextjs-conventions (per conventions.json); Cursor reads it
 CLAUDE.md         one line, @AGENTS.md, so Claude Code reads the same file
-dstack.json       recipe and layers used, for later dstack skills
+scaffold.json       recipe and layers used, for later skills
 ```
 
 ## Constraints behind the template

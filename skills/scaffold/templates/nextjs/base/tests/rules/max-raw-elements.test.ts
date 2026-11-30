@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { lintSource } from './lintSource';
 
-const RULE = 'dstack/max-raw-elements';
+const RULE = 'conventions/max-raw-elements';
 
 describe(RULE, () => {
   it('rejects more than three raw elements in a file', async () => {

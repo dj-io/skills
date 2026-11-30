@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { lintSource } from './lintSource';
 
-const RULE = 'dstack/one-export-per-file';
+const RULE = 'conventions/one-export-per-file';
 
 describe(RULE, () => {
   it('rejects a second runtime export', async () => {

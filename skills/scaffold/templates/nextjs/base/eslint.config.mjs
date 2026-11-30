@@ -4,7 +4,7 @@ import nextTs from 'eslint-config-next/typescript';
 import boundaries from 'eslint-plugin-boundaries';
 import noBarrelFiles from 'eslint-plugin-no-barrel-files';
 import { defineConfig, globalIgnores } from 'eslint/config';
-import dstack from './eslint/plugin.mjs';
+import conventions from './eslint/plugin.mjs';
 
 /**
  * Names Next.js reads from route convention files. These files may export
@@ -27,12 +27,12 @@ export default defineConfig([
   globalIgnores(['.next/**', 'out/**', 'next-env.d.ts']),
   {
     files: ['**/*.{ts,tsx,mjs}'],
-    plugins: { dstack, 'no-barrel-files': noBarrelFiles },
+    plugins: { conventions, 'no-barrel-files': noBarrelFiles },
     rules: {
-      'dstack/one-export-per-file': 'error',
-      'dstack/module-comments-jsdoc': 'error',
-      'dstack/export-first': 'error',
-      'dstack/max-module-helpers': ['error', { max: 3 }],
+      'conventions/one-export-per-file': 'error',
+      'conventions/module-comments-jsdoc': 'error',
+      'conventions/export-first': 'error',
+      'conventions/max-module-helpers': ['error', { max: 3 }],
       'no-barrel-files/no-barrel-files': 'error',
       'no-restricted-syntax': [
         'error',
@@ -52,15 +52,15 @@ export default defineConfig([
   },
   {
     files: [NEXT_CONVENTION_FILES],
-    rules: { 'dstack/one-export-per-file': ['error', { onlyNames: NEXT_CONVENTION_EXPORTS }] },
+    rules: { 'conventions/one-export-per-file': ['error', { onlyNames: NEXT_CONVENTION_EXPORTS }] },
   },
   {
     files: ['src/proxy.ts'],
-    rules: { 'dstack/one-export-per-file': ['error', { onlyNames: ['proxy', 'config'] }] },
+    rules: { 'conventions/one-export-per-file': ['error', { onlyNames: ['proxy', 'config'] }] },
   },
   {
     files: ['src/**/*.tsx'],
-    rules: { 'dstack/max-raw-elements': ['error', { max: 3 }] },
+    rules: { 'conventions/max-raw-elements': ['error', { max: 3 }] },
   },
   {
     files: ['src/**/*.{ts,tsx}'],

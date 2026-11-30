@@ -7,7 +7,7 @@ argument-hint: "<component or function>"
 
 # Escalate design
 
-A design skill, not a review. Use it after `/dstack:staff-assessment` or `/dstack:legibility`, or whenever the same behaviour needs a stronger shape. Invent options. Don't implement unless asked.
+A design skill, not a review. Use it after `/staff-assessment` or `/legibility`, or whenever the same behaviour needs a stronger shape. Invent options. Don't implement unless asked.
 
 ## The challenge (verbatim)
 

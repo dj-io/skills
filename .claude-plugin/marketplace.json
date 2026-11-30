@@ -1,9 +1,9 @@
 {
-  "name": "dstack",
+  "name": "dj-io",
   "owner": { "name": "dj" },
   "plugins": [
     {
-      "name": "dstack",
+      "name": "dj-skills",
       "source": "./",
       "description": "DJ's opinionated skills for starting and building projects."
     }

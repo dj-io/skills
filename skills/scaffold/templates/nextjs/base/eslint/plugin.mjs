@@ -5,11 +5,11 @@ import moduleCommentsJsdoc from './rules/module-comments-jsdoc.mjs';
 import oneExportPerFile from './rules/one-export-per-file.mjs';
 
 /**
- * Project-local ESLint plugin for the dstack conventions that no published
+ * Project-local ESLint plugin for the project conventions that no published
  * plugin covers. Each rule lives in its own file under ./rules.
  */
 const plugin = {
-  meta: { name: 'dstack' },
+  meta: { name: 'conventions' },
   rules: {
     'export-first': exportFirst,
     'max-module-helpers': maxModuleHelpers,

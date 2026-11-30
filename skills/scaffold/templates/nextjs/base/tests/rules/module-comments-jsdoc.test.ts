@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { lintSource } from './lintSource';
 
-const RULE = 'dstack/module-comments-jsdoc';
+const RULE = 'conventions/module-comments-jsdoc';
 
 describe(RULE, () => {
   it('rejects a line comment at module level', async () => {

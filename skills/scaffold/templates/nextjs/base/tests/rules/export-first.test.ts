@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { lintSource } from './lintSource';
 
-const RULE = 'dstack/export-first';
+const RULE = 'conventions/export-first';
 
 describe(RULE, () => {
   it('rejects a helper function above the export', async () => {

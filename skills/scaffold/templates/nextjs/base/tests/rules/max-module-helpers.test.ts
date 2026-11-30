@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { lintSource } from './lintSource';
 
-const RULE = 'dstack/max-module-helpers';
+const RULE = 'conventions/max-module-helpers';
 
 const withHelpers = (count: number) =>
   [
