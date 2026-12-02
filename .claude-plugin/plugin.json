@@ -1,0 +1,9 @@
+{
+  "name": "dj-skills",
+  "version": "0.1.0",
+  "description": "DJ's opinionated skills for starting and building projects: recipes, conventions, and the lint rules that enforce them.",
+  "author": { "name": "dj" },
+  "repository": "https://github.com/dj-io/skills",
+  "license": "MIT",
+  "keywords": ["scaffold", "nextjs", "stylex", "conventions", "fastapi", "python", "package-by-feature"]
+}
