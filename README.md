@@ -12,6 +12,8 @@ With the Claude Code plugin, each skill is also reachable as `/dj-skills:<name>`
 | `/legibility` | A developer experience (DX) assessment. It checks whether a developer can tell what a module does, and its main steps, from its exports and names alone, gives each file a verdict (Legible, Partly legible, Opaque), and proposes design patterns to fix it. Reports first and changes code only on request. Runs only when typed. |
 | `/staff-assessment` | Staff-level review against the "other devs will laugh at me" test: how a component works, which gates it fails (concurrency, idempotency, boundaries, control flow, async, errors, dependencies, ownership, scale), and the ranked fixes. Runs only when typed. |
 | `/escalate-design` | Exactly three designs for the same job, each better than the last, ending at a staff architect merge: one branch at a typed boundary, then maps and methods. Design only, until you say implement. Runs only when typed. |
+| `/dx-review` | Scores every logic file from 0 to 1 on correctness, design, readability, scalability and onboardability. Comments are stripped before scoring, so code earns its score from names, types, shape and tests, and no proposed fix is a comment. Runs only when typed. |
+| `/once-over` | Reviews a branch's changes before they land: dead code and assets, regression tests that should exist, rule violations the checks miss (and the lint rule that would catch them), package by feature and the Unix philosophy, and centralization and API fit. Runs only when typed. |
 | `typescript-conventions` | The TypeScript rules, including how logic files should read. The agent applies them when writing TypeScript. |
 | `nextjs-conventions` | The Next.js rules, built on the TypeScript ones. The agent applies them in Next.js projects. |
 | `python-conventions` | The Python rules, drawn from grit-sdk: classes own behaviour, one public class per module, one guarding `if` per function, parse at the edge. The agent applies them when writing Python. |
@@ -86,6 +88,11 @@ skills/fastapi-conventions/      FastAPI rules, built on the Python ones (from g
                                  AGENTS.md; its CLAUDE.md is one line, @AGENTS.md
 skills/staff-assessment/  how it works → laugh-test gates → ranked critical changes
 skills/escalate-design/   three options, each deleting more accidental control flow than the last
+skills/dx-review/
+  SKILL.md             scored sweep: pick logic files → strip comments → score five dimensions → fixes that change code
+  references/rubric.md  what each dimension checks, and fixed deductions per severity
+  bin/strip-comments.mjs, bin/strip_comments.py  copies with comments blanked and line numbers kept
+skills/once-over/        dead code and assets → regression tests → rule gaps → structure → centralization
 skills/legibility/
   SKILL.md             DX assessment: map the target → state its job from the surface → find what blurs it → verdict and report
   references/patterns.md  the patterns a finding can point to, each with its signal and when to skip it
