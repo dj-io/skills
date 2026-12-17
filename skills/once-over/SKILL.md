@@ -1,6 +1,6 @@
 ---
 name: once-over
-description: A once-over of recent changes before they land. Finds dead code and assets left behind, regression tests that should exist, rule violations the lint or guard tests miss, modules that break package by feature or the Unix philosophy, and code that is centralized in the wrong place or doesn't follow the API the rest of the app uses.
+description: A once-over of recent changes before they land. Finds dead code and assets left behind, regression tests that should exist, rule violations the lint or guard tests miss, modules that break package by feature or the Unix philosophy, raw elements and inline styles where a named component belongs, and code that is centralized in the wrong place or doesn't follow the API the rest of the app uses.
 disable-model-invocation: true
 argument-hint: "[base branch, commit range or path]"
 ---
@@ -28,6 +28,8 @@ Use the project's tools if it has them (knip, ts-prune, `ruff` F401, vulture). O
 
 ## 2. Regression tests that should exist
 
+If the project has no test setup, skip this section and say so in the Checks line.
+
 Propose a test only when it **should** exist, not when it could. One should exist when:
 
 - the changes fix a bug, and nothing would catch it coming back
@@ -54,6 +56,7 @@ Each module does one job well, and each feature is a folder with a clear through
 - **Entry first.** Each feature or component with parts has one entry that reads as a list of named children or named steps.
 - **One job per unit.** Flag files that hold many functions doing different jobs. Each becomes a folder of single-job modules, a class that owns the steps, or moves into the feature it serves.
 - **One-way imports.** Features don't import each other. Shared code flows down to primitives or core.
+- **Named over raw.** Flag raw elements and inline styles (`style={{}}`, ad hoc class strings) where a named component or primitive should carry the meaning. A developer should find the thing on screen by its component name.
 
 For Python, read "component" as class and "entry" as the feature's router or entry class.
 
