@@ -1,0 +1,49 @@
+{
+  "name": "__APP_NAME__",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "check": "bun run typecheck && bun run lint",
+    "verify": "bun run check && bun run test:rules && bun run build",
+    "test": "bun run test:rules && bun run test:e2e",
+    "test:rules": "bun test tests/rules",
+    "test:e2e": "next build && playwright test --project e2e",
+    "test:visual": "next build && playwright test --project visual"
+  },
+  "dependencies": {
+    "@stylexjs/stylex": "0.19.2",
+    "motion": "14.13.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.11.0",
+    "@playwright/test": "1.56.1",
+    "@stylexjs/eslint-plugin": "0.19.2",
+    "@stylexswc/nextjs-plugin": "0.20.0",
+    "@stylexswc/postcss-plugin": "0.20.0",
+    "@types/bun": "1.2.4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "lighthouse": "12.8.2",
+    "typescript": "^5"
+  },
+  "packageManager": "bun@1.2.4",
+  "ignoreScripts": [
+    "sharp",
+    "unrs-resolver"
+  ],
+  "trustedDependencies": [
+    "sharp",
+    "unrs-resolver"
+  ]
+}

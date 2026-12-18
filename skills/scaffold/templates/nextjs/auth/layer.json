@@ -1,0 +1,17 @@
+{
+  "dependencies": {
+    "iron-session": "9.1.1"
+  },
+  "slots": {
+    "__ROUTES__": [
+      "login: \"/api/auth/login\",",
+      "authCallback: \"/api/auth/callback\","
+    ],
+    "__STRUCTURE__": [
+      "account/      Sign-in and the session, the seam auth plugs into: session/ (the encrypted cookie, and getSession, which every gated page or route reads), oauth/ (the provider's settings, PKCE, the code exchange, the user's claims), signIn/ (what the auth routes do: start, finish, sign out)"
+    ],
+    "__ACCOUNT_LINKS__": [
+      "{ href: routes.login, label: \"Log in\" },"
+    ]
+  }
+}
