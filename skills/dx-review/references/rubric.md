@@ -40,7 +40,7 @@ With comments gone, can you tell what the file does, and its steps, from names, 
 - You can't state the file's job in one sentence from its export. Critical.
 - The entry is a wall of statements, not named steps. Major.
 - Names describe mechanics (`process`, `handle`, `data`, `tmp`) or need context the file doesn't give. Minor each, major if the export's.
-- Helpers above the export, so how comes before what. Minor.
+- Helpers out of the order the conventions set, so how comes before what: in TypeScript, a plain function's helper above it or above its first caller (a component, hook, class or data object builds up to its export, so its helpers belong above it). Minor.
 - Dense expressions: nested ternaries, chained `||`/`??` with mixed meaning, long one-liners, magic numbers or strings. Minor each.
 - Nesting deeper than three levels, or functions past the conventions' size limits. Minor.
 

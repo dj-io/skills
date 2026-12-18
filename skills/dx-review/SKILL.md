@@ -52,7 +52,7 @@ Read `references/rubric.md` and apply it to each file. In short:
 
 Each dimension starts at 1.0 and loses points per finding, by the rubric's severities. Every deduction is a finding with a line. A correctness finding names the input that breaks it.
 
-Run the project's tests and checks for the files in scope if they exist (`pnpm test`, `pnpm lint`, `make verify`, `pytest`). A failing test is a correctness finding, and a lint failure a design finding.
+Run the project's tests and checks for the files in scope if they exist (`bun run test:rules`, `bun run check`, `make verify`, `pytest`). A failing test is a correctness finding, and a lint failure a design finding.
 
 Past 12 files, split them by folder across subagents. Give each the stripped folder, the absolute path of `references/rubric.md`, the conventions skill to load, and this report shape, then merge their tables. The rubric's fixed deductions keep their scores comparable.
 

@@ -26,7 +26,7 @@ Every finding cites the rule it breaks, or says plainly that no rule covers it y
 
 - For a folder, start from its entry: the file other code imports, or the script that runs. Follow imports inward, but stay inside the target.
 - For each file, record its export, its private top-level helpers, its module-level constants and state, and what it imports.
-- If the project was created with `/scaffold`, run them and take their output as given: `pnpm lint` when `eslint/rules/export-first.mjs` exists, `make verify` when `tests/guards/` exists. Spend your judgment on what they can't see.
+- If the project was created with `/scaffold`, run them and take their output as given: `bun run check && bun run test:rules` when `tests/rules/` exists, `make verify` when `tests/guards/` exists. Spend your judgment on what they can't see.
 
 ## 3. Work out the job from the outside
 

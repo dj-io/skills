@@ -1,14 +1,17 @@
-import path from 'node:path';
-import withStylexTurbopack from '@stylexswc/nextjs-plugin/turbopack';
-import type { NextConfig } from 'next';
+import type { NextConfig } from "next";
+import withStyleX from "@stylexswc/nextjs-plugin/turbopack";
+
+import { rsOptions } from "./stylex.config.mjs";
 
 const nextConfig: NextConfig = {
+  cacheComponents: true,
+  partialPrefetching: true,
   reactStrictMode: true,
+  experimental: {
+    optimizePackageImports: ["motion"],
+  },
 };
 
-export default withStylexTurbopack({
-  rsOptions: {
-    dev: process.env.NODE_ENV !== 'production',
-    aliases: { '@/*': [path.join(import.meta.dirname, 'src', '*')] },
-  },
-})(nextConfig);
+// StyleX runs as an SWC-based (Rust) loader inside Turbopack. No Babel.
+// CSS extraction is owned by the PostCSS plugin; see postcss.config.mjs.
+export default withStyleX({ rsOptions })(nextConfig);

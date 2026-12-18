@@ -1,8 +1,8 @@
-import { type NextRequest, NextResponse } from 'next/server';
-import { getSession } from '@/lib/session/getSession';
+import type { NextRequest } from "next/server";
 
-export async function POST(request: NextRequest) {
-  const session = await getSession();
-  session.destroy();
-  return NextResponse.redirect(new URL('/', request.nextUrl.origin), { status: 303 });
+import { signOut } from "@/account/signIn/signOut";
+
+/** Signs the visitor out. A POST, so a link or a prefetch can't. */
+export function POST(request: NextRequest) {
+  return signOut(request);
 }

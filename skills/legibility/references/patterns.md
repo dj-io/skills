@@ -10,7 +10,7 @@ Each pattern lists the signal that calls for it, the shape it produces, and when
 
 ## Folder by step
 
-- **Signal:** one export with more than three private helpers, or helpers that cluster around different steps.
+- **Signal:** one export with more than a few private helpers, or helpers that cluster around different steps.
 - **Shape:** a folder named for the job. It has one entry module whose body is the named steps, plus one module per step. The folder's name and file list become the outline.
 - **Skip when:** the helpers all serve one step and are only a few lines each.
 

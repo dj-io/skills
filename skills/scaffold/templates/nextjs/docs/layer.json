@@ -1,10 +1,49 @@
 {
   "dependencies": {
-    "@mdx-js/loader": "^3.1.1",
-    "@mdx-js/react": "^3.1.1",
-    "@next/mdx": "^16.4.6"
+    "@base-ui/react": "1.9.0",
+    "lucide-react": "1.72.0",
+    "marked": "18.2.0",
+    "minisearch": "7.2.0",
+    "server-only": "^0.0.1",
+    "shiki": "4.6.0",
+    "simple-icons": "16.37.0"
   },
-  "devDependencies": {
-    "@types/mdx": "^2.0.13"
+  "slots": {
+    "__ROUTES__": [
+      "docs: \"/docs\","
+    ],
+    "__NAV_LINKS__": [
+      "{ href: routes.docs, label: \"Docs\" },"
+    ],
+    "__BUDGETS__": [
+      "/** The docs' ⌘K search: from the click to every page listed, the first time (the index already loaded while the page was idle); from a keystroke to its results; from a hover or an arrow key to that result's preview. */",
+      "cmdK: { firstOpen: 50, results: 50, preview: 50 },"
+    ],
+    "__STRUCTURE__": [
+      "docs/         The docs at /docs, mirroring the sidebar as marketing/ mirrors the home page. What a page says, and when something earns a group, page or section, follows DOCS.md. Docs.tsx is the three columns every page sits in: Sidebar/ (every page, by group), the page, OnThisPage/. To change a page, open its group, then its page:",
+      "  GetStarted/    Overview/ (the docs' home: overview.md, then Explore/, every page by group), Quickstart/",
+      "                 Each page's folder holds its Markdown (quickstart.md), the component named for it (Quickstart.tsx, drawing it with MarkdownPage), and what only it uses (firstRequest.ts)",
+      "  CmdK/          The ⌘K search in the docs' header: Results/ (the list) and Preview/ (the pane beside it), the Footer, searchIndex/ (every section, built from the Markdown and served at /docs/search.json, then loaded and searched in the browser) and match/ (marking the words that matched)",
+      "  md/            Markdown into the docs' blocks: parseDocsMarkdown.ts, codeSample.ts (a code fence's info string), sdkLanguages.ts (the languages samples are written in), snippets/ (`{{name}}` placeholders: docsSnippets.ts and expandSnippets.ts, then the fences/ they're built from), and primitives/ (what every page draws: MarkdownPage/ with its Article/; MarkdownBody/ with MarkdownInline and blocks/, a component per block; CodeGroup/ with TabbedSamples/ and codeLanguage/, the reader's language across cards and pages)",
+      "  catalog/       The pages as a whole: their order and groups (docsNav.ts), where each one's Markdown lives, how it's read, the route's page by slug, and each page as Markdown at /docs/<slug>.md, /llms.txt and /llms-full.txt"
+    ],
+    "__README_LINKS__": [
+      "- [DOCS.md](DOCS.md): the standard for the docs' pages: when something earns a group, a page or a section, the order of a page's sections, and how a page is written."
+    ],
+    "__COLOR_TOKENS__": [
+      "/** A panel over the page, as a command palette is: plain white on a light page; on a dark one, frosted, a little of what's behind showing through its blur. */",
+      "glass: { default: \"oklch(100% 0 0)\", [DARK]: \"oklch(17% 0.004 85 / 0.78)\" },"
+    ],
+    "__LAYERS__": [
+      "/** A dialog and the backdrop that catches clicks beside it: over everything, the header included. */",
+      "dialog: 20,"
+    ],
+    "__MEDIA__": [
+      "sm: \"@media (min-width: 640px)\",",
+      "dark: \"@media (prefers-color-scheme: dark)\","
+    ],
+    "__EASINGS__": [
+      "enter: \"cubic-bezier(0.16, 1, 0.3, 1)\","
+    ]
   }
 }

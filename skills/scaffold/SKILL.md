@@ -15,7 +15,7 @@ Each recipe encodes one kind of repo DJ builds, modelled on a real one:
 
 | Recipe | Use for | Modelled on |
 |---|---|---|
-| `nextjs` | Marketing sites, landing pages, dev sites with docs | DJ's Next.js scaffolding prompt |
+| `nextjs` | Marketing sites, landing pages, dev sites with docs | www, the JAC site and docs (stack, layout, rules and tests) |
 | `fastapi` | Python APIs and backends: agents, services, app backends | grit-agents (stack) and grit-sdk (rules) |
 
 ## 1. Read the request
@@ -56,7 +56,7 @@ Keep it short:
 - path, recipe and layers
 - each decision you made without asking, with one line on why
 - what the user still has to fill in (secrets, provider settings)
-- the command to start, as the recipe gives it (`pnpm dev` for nextjs, `make up` for fastapi)
+- the command to start, as the recipe gives it (`bun run dev` for nextjs, `make up` for fastapi)
 
 ## Never
 

@@ -1,6 +1,6 @@
 ---
 name: once-over
-description: A once-over of recent changes before they land. Finds dead code and assets left behind, regression tests that should exist, rule violations the lint or guard tests miss, modules that break package by feature or the Unix philosophy, raw elements and inline styles where a named component belongs, and code that is centralized in the wrong place or doesn't follow the API the rest of the app uses.
+description: A once-over of recent changes before they land. Finds dead code and assets left behind, regression tests that should exist, rule violations the lint or guard tests miss, modules that break package by feature or the Unix philosophy, raw elements and inline styles where a named component belongs, looks defined outside the design system, and code that is centralized in the wrong place or doesn't follow the API the rest of the app uses.
 disable-model-invocation: true
 argument-hint: "[base branch, commit range or path]"
 ---
@@ -13,7 +13,7 @@ Review a set of changes the way their author should before calling them done. Fi
 
 - **The changes.** By default, everything on this branch since it left the main branch, plus uncommitted work: `git diff $(git merge-base HEAD <main>)` and `git status`. If the user gives a range, a branch or a path, use that. Read every changed file in full, not only its diff.
 - **The standard.** Call the Skill tool with the conventions for the code: "nextjs-conventions", "typescript-conventions", "fastapi-conventions" or "python-conventions". If the repo has its own `AGENTS.md`, `CLAUDE.md` or rules files, read them too. Where they disagree, the repo's own rules win.
-- **The checks.** Run the project's lint, type check and tests (`pnpm verify`, `pnpm lint`, `make verify`, or whatever its scripts define). Their failures are findings, and they tell you what is already enforced.
+- **The checks.** Run the project's lint, type check and tests (`bun run verify`, `bun run test:rules`, `make verify`, or whatever its scripts define). Their failures are findings, and they tell you what is already enforced.
 
 ## 1. Dead code and dead assets
 
@@ -57,6 +57,7 @@ Each module does one job well, and each feature is a folder with a clear through
 - **One job per unit.** Flag files that hold many functions doing different jobs. Each becomes a folder of single-job modules, a class that owns the steps, or moves into the feature it serves.
 - **One-way imports.** Features don't import each other. Shared code flows down to primitives or core.
 - **Named over raw.** Flag raw elements and inline styles (`style={{}}`, ad hoc class strings) where a named component or primitive should carry the meaning. A developer should find the thing on screen by its component name.
+- **Looks live in the design system.** Flag a look (colour, background, border, radius, shadow, type, padding) defined in feature code instead of in `ui/` or the project's design system, and a style or run of elements written a second time instead of becoming a named part or a variant prop. Feature code only places what it composes.
 
 For Python, read "component" as class and "entry" as the feature's router or entry class.
 

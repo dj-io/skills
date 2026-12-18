@@ -8,20 +8,20 @@ With the Claude Code plugin, each skill is also reachable as `/dj-skills:<name>`
 
 | Skill | What it does |
 |---|---|
-| `/scaffold` | Starts a project from a recipe, with conventions, lint rules and rule tests wired in. Runs only when typed. |
+| `/scaffold` | Starts a project from a recipe, with conventions, lint rules, rules tests and (for `nextjs`) an e2e suite wired in. Runs only when typed. |
 | `/legibility` | A developer experience (DX) assessment. It checks whether a developer can tell what a module does, and its main steps, from its exports and names alone, gives each file a verdict (Legible, Partly legible, Opaque), and proposes design patterns to fix it. Reports first and changes code only on request. Runs only when typed. |
 | `/staff-assessment` | Staff-level review against the "other devs will laugh at me" test: how a component works, which gates it fails (concurrency, idempotency, boundaries, control flow, async, errors, dependencies, ownership, scale), and the ranked fixes. Runs only when typed. |
 | `/escalate-design` | Exactly three designs for the same job, each better than the last, ending at a staff architect merge: one branch at a typed boundary, then maps and methods. Design only, until you say implement. Runs only when typed. |
 | `/dx-review` | Scores every logic file from 0 to 1 on correctness, design, readability, scalability and onboardability. Comments are stripped before scoring, so code earns its score from names, types, shape and tests, and no proposed fix is a comment. Runs only when typed. |
-| `/once-over` | Reviews a branch's changes before they land: dead code and assets, regression tests that should exist, rule violations the checks miss (and the lint rule that would catch them), package by feature and the Unix philosophy, named components over raw elements and inline styles, and centralization and API fit. Runs only when typed. |
-| `typescript-conventions` | The TypeScript rules, including how logic files should read. The agent applies them when writing TypeScript. |
-| `nextjs-conventions` | The Next.js rules, built on the TypeScript ones. The agent applies them in Next.js projects. |
+| `/once-over` | Reviews a branch's changes before they land: dead code and assets, regression tests that should exist, rule violations the checks miss (and the lint rule that would catch them), package by feature and the Unix philosophy, named components over raw elements and inline styles, looks kept in the design system, and centralization and API fit. Runs only when typed. |
+| `typescript-conventions` | The TypeScript rules, drawn from www (the JAC site): one export and one unit per file, the stepdown order, classes that own their helpers, JSDoc on everything a caller sees. The agent applies them when writing TypeScript. |
+| `nextjs-conventions` | The Next.js rules, built on the TypeScript ones and drawn from www: package by feature, routes that hand off, named components, StyleX through primitives, Motion, Base UI. The agent applies them in Next.js projects. |
 | `python-conventions` | The Python rules, drawn from grit-sdk: classes own behaviour, one public class per module, one guarding `if` per function, parse at the edge. The agent applies them when writing Python. |
 | `fastapi-conventions` | The FastAPI rules, built on the Python ones and drawn from grit-agents. The agent applies them in FastAPI projects. |
 
 ### Recipes
 
-- `nextjs`: Next.js App Router with SWC, StyleX, Base UI. Optional layers: `auth` (iron-session + OAuth with PKCE) and `docs` (`@next/mdx`).
+- `nextjs`: Next.js 16 App Router on Turbopack with Bun, StyleX (SWC), Motion, and Playwright for e2e, accessibility, Lighthouse and screenshots. Optional layers: `docs` (Markdown docs with ⌘K search, code tabs, `.md` pages and `llms.txt`) and `auth` (iron-session + OAuth with PKCE).
 - `fastapi`: FastAPI on Python 3.13 with uv, Postgres (async SQLAlchemy + Alembic) and Docker Compose. It asks about three optional layers: `graphql` (Strawberry), `auth` (WorkOS) and `billing` (Stripe, needs `auth`).
 
 ## Requirements
@@ -29,7 +29,7 @@ With the Claude Code plugin, each skill is also reachable as `/dj-skills:<name>`
 - Claude Code or Cursor
 - Node.js 22.13 or later. The scaffold script runs on Node, and iron-session 9 requires 22.13
 - git
-- For `nextjs`: pnpm 11. The templates were tested on 11.23, and `pnpm-workspace.yaml` uses pnpm 11's `allowBuilds`
+- For `nextjs`: Bun 1.2 or later (tested on 1.2.4), and Google Chrome for the e2e and screenshot tests
 - For `fastapi`: uv (tested on 0.12) and Docker with Compose v2.24 or later
 
 ## Install
@@ -80,8 +80,8 @@ skills/scaffold/
                        chosen, and conventions.json listing which conventions go into AGENTS.md
   bin/scaffold.mjs     copies templates and layers, fills slots and names, writes AGENTS.md
                        and scaffold.json (its header documents layer.json and slots)
-skills/typescript-conventions/   TypeScript rules, including logic files
-skills/nextjs-conventions/       Next.js rules, built on the TypeScript ones
+skills/typescript-conventions/   TypeScript rules, including file order and logic files (from www)
+skills/nextjs-conventions/       Next.js rules, built on the TypeScript ones (from www)
 skills/python-conventions/       Python rules (from grit-sdk)
 skills/fastapi-conventions/      FastAPI rules, built on the Python ones (from grit-agents)
                                  Each recipe's rules are copied into the scaffolded project's
