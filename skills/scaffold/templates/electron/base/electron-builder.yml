@@ -1,0 +1,50 @@
+# Packages the built app (out/) for macOS, Windows and Linux. `bun run dist` builds for this machine's platform;
+# the release workflow builds each platform on its own runner. Signing reads its secrets from the environment
+# (README.md, "Signing"), and is skipped when they're absent, so an unsigned build always works.
+appId: com.example.__APP_NAME__ # TODO(scaffold): your reverse-DNS id. It names the app's data folder: never change it after release.
+productName: __APP_NAME__
+directories:
+  output: release
+  buildResources: apps/desktop/resources
+files:
+  - out/**
+  - package.json
+asar: true
+
+mac:
+  category: public.app-category.productivity
+  target:
+    - target: dmg
+      arch: [arm64, x64]
+    - target: zip
+      arch: [arm64, x64]
+  hardenedRuntime: true
+  entitlements: apps/desktop/resources/mac/entitlements.mac.plist
+  entitlementsInherit: apps/desktop/resources/mac/entitlements.mac.plist
+
+win:
+  target:
+    - target: nsis
+      arch: [x64, arm64]
+
+linux:
+  target: [AppImage, deb]
+  category: Utility
+  maintainer: TODO(scaffold) <you@example.com>
+
+# Switches compiled into the Electron binary, off unless the app needs them: no running as plain Node, no
+# NODE_OPTIONS or --inspect from outside, no file:// privileges (the renderer loads from app://), and the
+# app loads only from its own checked app.asar.
+electronFuses:
+  runAsNode: false
+  enableCookieEncryption: true
+  enableNodeOptionsEnvironmentVariable: false
+  enableNodeCliInspectArguments: false
+  enableEmbeddedAsarIntegrityValidation: true
+  onlyLoadAppFromAsar: true
+  grantFileProtocolExtraPrivileges: false
+  # Flipping fuses edits the binary, which breaks Electron's ad-hoc signature, and Apple silicon kills an
+  # unsigned binary on launch. Re-sign ad hoc; a Developer ID signature replaces it when one is set.
+  resetAdHocDarwinSignature: true
+
+__PUBLISH__

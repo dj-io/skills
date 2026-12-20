@@ -1,0 +1,50 @@
+name: release
+
+# Push a tag such as v0.2.0 to build, sign and package the app on each platform's own runner.
+on:
+  push:
+    tags: ["v*"]
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, platform: mac }
+          - { os: windows-latest, platform: win }
+          - { os: ubuntu-latest, platform: linux }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    env:
+      # macOS signing and notarization (README.md, "Signing"). Absent secrets leave the build unsigned.
+      CSC_LINK: ${{ secrets.CSC_LINK }}
+      CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+      APPLE_API_KEY_ID: ${{ secrets.APPLE_API_KEY_ID }}
+      APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
+      __RELEASE_ENV__
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile
+      # ci.yml has verified the commit; each platform only builds it.
+      - run: bun run build
+      # electron-builder takes the App Store Connect key as a file path: write the secret to one.
+      - name: Write the notarization key
+        if: matrix.platform == 'mac' && env.APPLE_API_KEY_ID != ''
+        shell: bash
+        run: |
+          printf '%s' "${{ secrets.APPLE_API_KEY }}" > "$RUNNER_TEMP/AuthKey.p8"
+          echo "APPLE_API_KEY=$RUNNER_TEMP/AuthKey.p8" >> "$GITHUB_ENV"
+      - run: bunx electron-builder --${{ matrix.platform }} --publish ${{ env.PUBLISH || 'never' }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: |
+            release/*.dmg
+            release/*.zip
+            release/*.exe
+            release/*.AppImage
+            release/*.deb
+            release/*.yml
+          if-no-files-found: error

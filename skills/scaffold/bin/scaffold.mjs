@@ -24,10 +24,11 @@ import { parseArgs } from 'node:util';
 const SKILL_DIR = path.resolve(import.meta.dirname, '..');
 const SKILLS_ROOT = path.resolve(SKILL_DIR, '..');
 const TEXT_EXTENSIONS = new Set([
-  '', '.css', '.example', '.ini', '.js', '.json', '.mako', '.md', '.mdx', '.mjs', '.py', '.toml', '.ts', '.tsx', '.yaml', '.yml',
+  '', '.css', '.example', '.html', '.ini', '.js', '.json', '.mako', '.md', '.mdx', '.mjs', '.plist', '.py', '.toml', '.ts', '.tsx', '.yaml', '.yml',
 ]);
 const RENAMES = {
   _gitignore: '.gitignore',
+  _github: '.github',
   _dockerignore: '.dockerignore',
   '_env.example': '.env.example',
   '_python-version': '.python-version',

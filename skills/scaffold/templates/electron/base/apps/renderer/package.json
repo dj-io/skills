@@ -1,0 +1,17 @@
+{
+  "name": "@__APP_NAME__/renderer",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@__APP_NAME__/contracts": "workspace:*",
+    "@base-ui/react": "1.10.0",
+    "@stylexjs/stylex": "0.19.2",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zustand": "5.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0"
+  }
+}

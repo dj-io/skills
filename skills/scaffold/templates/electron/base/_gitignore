@@ -1,0 +1,15 @@
+node_modules/
+out/
+release/
+test-results/
+playwright-report/
+*.tsbuildinfo
+.DS_Store
+
+# env files and signing material: never committed
+.env*
+*.p12
+*.p8
+*.cer
+*.pem
+*.provisionprofile

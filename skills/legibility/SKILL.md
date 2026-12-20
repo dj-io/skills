@@ -17,7 +17,7 @@ So the skill asks one question: can a developer tell what this file does, and ho
 
 Load the conventions for the target's language by calling the Skill tool with one of these. The framework skills load their language's rules themselves.
 
-- TypeScript: "nextjs-conventions" in a Next.js project, otherwise "typescript-conventions".
+- TypeScript: "nextjs-conventions" in a Next.js project, "electron-conventions" in an Electron one, "react-conventions" for other React code, otherwise "typescript-conventions".
 - Python: "fastapi-conventions" in a FastAPI project, otherwise "python-conventions". In Python, "the surface" is a module's public class and its public methods.
 
 Every finding cites the rule it breaks, or says plainly that no rule covers it yet.

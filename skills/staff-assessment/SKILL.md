@@ -13,7 +13,7 @@ This is about hygiene, correctness under real conditions, and implementation qua
 
 ## 1. Load the standard
 
-Load the conventions for the component's language by calling the Skill tool with one of: "nextjs-conventions" (Next.js), "typescript-conventions" (other TypeScript), "fastapi-conventions" (FastAPI) or "python-conventions" (other Python). The framework skills load their language's rules themselves. If the project was created with `/scaffold`, run them (`pnpm lint`, or `make verify`) and take their output as given.
+Load the conventions for the component's language by calling the Skill tool with one of: "nextjs-conventions" (Next.js), "electron-conventions" (Electron), "react-conventions" (other React), "typescript-conventions" (other TypeScript), "fastapi-conventions" (FastAPI) or "python-conventions" (other Python). The framework skills load their language's rules themselves. If the project was created with `/scaffold`, run them (`bun run check`, or `make verify`) and take their output as given.
 
 ## 2. Work out how it works
 
