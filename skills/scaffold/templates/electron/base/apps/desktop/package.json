@@ -1,0 +1,8 @@
+{
+  "name": "@__APP_NAME__/desktop",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@__APP_NAME__/contracts": "workspace:*"
+  }
+}

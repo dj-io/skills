@@ -1,0 +1,29 @@
+{
+  "requires": ["updates"],
+  "slots": {
+    "__PUBLISH__": [
+      "# Where releases go and where the installed app looks for updates (README.md, \"Updates from S3\").",
+      "publish:",
+      "  provider: s3",
+      "  bucket: your-releases-bucket # TODO(scaffold): the bucket's name",
+      "  region: us-east-1 # TODO(scaffold): the bucket's region",
+      "  acl: null # buckets block ACLs by default: a bucket policy makes the files public instead"
+    ],
+    "__RELEASE_ENV__": [
+      "PUBLISH: always",
+      "AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}",
+      "AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}"
+    ],
+    "__README_RELEASE__": [
+      "### Updates from S3",
+      "",
+      "Each release uploads its installers and update feeds (`latest.yml`, `latest-mac.yml`, `latest-linux.yml`) to an S3 bucket, and the installed app checks that bucket for updates (`apps/desktop/src/main/app/Updates.ts`). To set it up:",
+      "",
+      "1. Create the bucket, and set its name and region under `publish:` in `electron-builder.yml`.",
+      "2. Make its files readable by anyone, so the app can download them: a bucket policy allowing `s3:GetObject` on `arn:aws:s3:::<bucket>/*` to `\"Principal\": \"*\"`, with \"Block public access\" turned off for policies.",
+      "3. Create an IAM user for CI with `s3:PutObject` and `s3:GetObject` on the bucket, and add its keys as the secrets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`.",
+      "",
+      "macOS installs updates only into a signed app: set up signing first."
+    ]
+  }
+}

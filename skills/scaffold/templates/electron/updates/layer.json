@@ -1,0 +1,10 @@
+{
+  "dependencies": {
+    "electron-updater": "6.8.11"
+  },
+  "slots": {
+    "__UPDATES_IMPORT__": ["import { Updates } from \"@desktop/main/app/Updates\";"],
+    "__UPDATES_START__": ["Updates.check();"],
+    "__APP_MODULES__": ["                     Updates: checks the release feed and installs updates on quit."]
+  }
+}

@@ -1,6 +1,6 @@
 ---
 name: scaffold
-description: Start a new project from a recipe (Next.js sites, FastAPI APIs), with the conventions, lint rules and guard tests wired in. Use for /scaffold or requests to start, bootstrap or set up a new site, landing page, docs site, API or backend.
+description: Start a new project from a recipe (Next.js sites, Electron desktop apps, FastAPI APIs), with the conventions, lint rules and guard tests wired in. Use for /scaffold or requests to start, bootstrap or set up a new site, landing page, docs site, desktop app, API or backend.
 disable-model-invocation: true
 argument-hint: "<what you're building> [name] [folder]"
 ---
@@ -16,6 +16,7 @@ Each recipe encodes one kind of repo DJ builds, modelled on a real one:
 | Recipe | Use for | Modelled on |
 |---|---|---|
 | `nextjs` | Marketing sites, landing pages, dev sites with docs | www, the JAC site and docs (stack, layout, rules and tests) |
+| `electron` | Desktop apps for macOS, Windows and Linux | t3code (package layout), grit-desktop (packaging), and the `nextjs` recipe's view rules |
 | `fastapi` | Python APIs and backends: agents, services, app backends | grit-agents (stack) and grit-sdk (rules) |
 
 ## 1. Read the request
@@ -56,7 +57,7 @@ Keep it short:
 - path, recipe and layers
 - each decision you made without asking, with one line on why
 - what the user still has to fill in (secrets, provider settings)
-- the command to start, as the recipe gives it (`bun run dev` for nextjs, `make up` for fastapi)
+- the command to start, as the recipe gives it (`bun run dev` for nextjs and electron, `make up` for fastapi)
 
 ## Never
 

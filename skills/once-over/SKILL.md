@@ -12,7 +12,7 @@ Review a set of changes the way their author should before calling them done. Fi
 ## 0. Scope and standard
 
 - **The changes.** By default, everything on this branch since it left the main branch, plus uncommitted work: `git diff $(git merge-base HEAD <main>)` and `git status`. If the user gives a range, a branch or a path, use that. Read every changed file in full, not only its diff.
-- **The standard.** Call the Skill tool with the conventions for the code: "nextjs-conventions", "typescript-conventions", "fastapi-conventions" or "python-conventions". If the repo has its own `AGENTS.md`, `CLAUDE.md` or rules files, read them too. Where they disagree, the repo's own rules win.
+- **The standard.** Call the Skill tool with the conventions for the code: "nextjs-conventions", "electron-conventions", "react-conventions", "typescript-conventions", "fastapi-conventions" or "python-conventions". If the repo has its own `AGENTS.md`, `CLAUDE.md` or rules files, read them too. Where they disagree, the repo's own rules win.
 - **The checks.** Run the project's lint, type check and tests (`bun run verify`, `bun run test:rules`, `make verify`, or whatever its scripts define). Their failures are findings, and they tell you what is already enforced.
 
 ## 1. Dead code and dead assets

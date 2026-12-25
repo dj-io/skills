@@ -15,7 +15,7 @@ Report first. Change code only when the user picks fixes from the report.
 
 ## 1. Load the standard
 
-Call the Skill tool with the conventions for the code's language: "nextjs-conventions" (Next.js), "typescript-conventions" (other TypeScript), "fastapi-conventions" (FastAPI) or "python-conventions" (other Python). If the repo has none of these, judge by the conventions its own code and lint config already follow. A finding that breaks a rule cites it.
+Call the Skill tool with the conventions for the code's language: "nextjs-conventions" (Next.js), "electron-conventions" (Electron), "react-conventions" (other React), "typescript-conventions" (other TypeScript), "fastapi-conventions" (FastAPI) or "python-conventions" (other Python). If the repo has none of these, judge by the conventions its own code and lint config already follow. A finding that breaks a rule cites it.
 
 ## 2. Pick the files
 
