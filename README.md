@@ -14,6 +14,7 @@ With the Claude Code plugin, each skill is also reachable as `/dj-skills:<name>`
 | `/escalate-design` | Exactly three designs for the same job, each better than the last, ending at a staff architect merge: one branch at a typed boundary, then maps and methods. Design only, until you say implement. Runs only when typed. |
 | `/dx-review` | Scores every logic file from 0 to 1 on correctness, design, readability, scalability and onboardability. Comments are stripped before scoring, so code earns its score from names, types, shape and tests, and no proposed fix is a comment. Runs only when typed. |
 | `/once-over` | Reviews a branch's changes before they land: dead code and assets, regression tests that should exist, rule violations the checks miss (and the lint rule that would catch them), package by feature and the Unix philosophy, named components over raw elements and inline styles, looks kept in the design system, and centralization and API fit. Runs only when typed. |
+| `/explain` | Answers "how does this work" and "why is it built this way" with an interactive explainer, like pairing at a whiteboard: one self-contained HTML page that steps through the real code (the code on one side; each stage's name, file and what it does on the other; a clickable stage bar; autoplay; the decisions and tradeoffs where they were made), saved under `~/Developer/explainers/<repo>/` and opened in the browser, with a short answer in the terminal. 2 or 3 ideas, in plain words, for a viewer with no context. The agent reaches for it on such questions; one-line questions get a one-line answer. |
 | `typescript-conventions` | The TypeScript rules, drawn from www (the JAC site): one export and one unit per file, the stepdown order, classes that own their helpers, JSDoc on everything a caller sees. The agent applies them when writing TypeScript. |
 | `react-conventions` | The rules for React views, built on the TypeScript ones and drawn from www: package by feature, named components all the way down, DRY, props as the API, Base UI under `ui/`, and StyleX through a `ui/` design system that holds every look. Shared by the Next.js and Electron rules. |
 | `nextjs-conventions` | The Next.js rules, built on the React ones: where each module lives, routes that hand off, Server Components, StyleX under Turbopack, Motion. The agent applies them in Next.js projects. |
@@ -99,6 +100,11 @@ skills/dx-review/
   references/rubric.md  what each dimension checks, and fixed deductions per severity
   bin/strip-comments.mjs, bin/strip_comments.py  copies with comments blanked and line numbers kept
 skills/once-over/        dead code and assets → regression tests → rule gaps → structure → centralization
+skills/explain/
+  SKILL.md             read the real code → 2 or 3 ideas → stages → build and open → short answer in the terminal
+  references/format.md  the stage list the page is built from
+  assets/stepper.html  the page: code, stage panel, stage bar, autoplay, decisions; inline CSS and JS
+  bin/explain.mjs      reads each stage's code from the repo, stamps the commit, writes and opens the page
 skills/legibility/
   SKILL.md             DX assessment: map the target → state its job from the surface → find what blurs it → verdict and report
   references/patterns.md  the patterns a finding can point to, each with its signal and when to skip it

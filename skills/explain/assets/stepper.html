@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explainer</title>
+<style>
+  :root {
+    --canvas: #fbfaf8; --surface: #f3f1ed; --raised: #ffffff; --ink: #1d1c1a; --muted: #6b6862; --subtle: #8f8b84;
+    --line: #e4e0d9; --accent: #3f6f4c; --accent-soft: #e3ede5; --focus-bg: #fff6d6; --note: #c77a1a; --note-soft: #fbefdc;
+    --kw: #8a3ffc; --str: #2f7a3f; --num: #b4541a; --com: #9a958d; --type: #1f6fbf;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #151513; --surface: #1c1c1a; --raised: #232321; --ink: #ecebe8; --muted: #a8a59e; --subtle: #85827c;
+      --line: #2e2d2a; --accent: #7fb88d; --accent-soft: #23352a; --focus-bg: #3a3420; --note: #e7a54f; --note-soft: #3a2c19;
+      --kw: #c3a2ff; --str: #8fd19e; --num: #f0a36e; --com: #7c7871; --type: #7fb6ee;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body { background: var(--canvas); color: var(--ink); font: 15px/1.5 var(--sans); display: grid; grid-template-rows: auto 1fr auto; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  header { display: flex; align-items: baseline; gap: 16px; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+  header h1 { font-size: 17px; font-weight: 600; }
+  header .where { font: 12px var(--mono); color: var(--subtle); margin-left: auto; }
+
+  main { display: grid; grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr); min-height: 0; }
+  .code { display: grid; grid-template-rows: auto 1fr; min-height: 0; border-right: 1px solid var(--line); background: var(--surface); }
+  .code .path { font: 12px var(--mono); color: var(--muted); padding: 10px 16px; border-bottom: 1px solid var(--line); }
+  .code .scroll { overflow: auto; min-height: 0; position: relative; }
+  .code .lines { position: relative; padding: 12px 0 48px; font: 13px/1.6 var(--mono); min-width: max-content; }
+  .ln { display: grid; grid-template-columns: 40px 48px 1fr; padding-right: 24px; opacity: .42; transition: opacity .25s; }
+  .ln.on { opacity: 1; background: var(--focus-bg); }
+  .lines.all-on .ln { opacity: 1; }
+  .ln .no { color: var(--subtle); text-align: right; padding-right: 12px; user-select: none; }
+  .ln .tx { white-space: pre; }
+  .note { margin: 4px 24px 8px 88px; padding: 6px 10px; border-left: 3px solid var(--note); background: var(--note-soft); font: 13px/1.45 var(--sans); max-width: 60ch; border-radius: 0 6px 6px 0; }
+  .arrows { position: absolute; left: 0; top: 0; width: 40px; height: 100%; pointer-events: none; overflow: visible; }
+  .arrows path { fill: none; stroke: var(--accent); stroke-width: 1.6; }
+  .arrows text { fill: var(--accent); font: 10px var(--sans); }
+  .empty { padding: 32px; color: var(--muted); }
+  .kw { color: var(--kw); } .str { color: var(--str); } .num { color: var(--num); } .com { color: var(--com); font-style: italic; } .ty { color: var(--type); }
+
+  .stage { overflow: auto; padding: 28px 32px; display: flex; flex-direction: column; gap: 14px; }
+  .count { font: 12px var(--mono); color: var(--subtle); letter-spacing: .04em; text-transform: uppercase; }
+  .stage h2 { font-size: 28px; line-height: 1.15; font-weight: 650; }
+  .file { font: 13px var(--mono); color: var(--accent); }
+  .does { font-size: 18px; line-height: 1.4; }
+  .detail { color: var(--muted); }
+  .moment { font-size: 22px; line-height: 1.3; font-weight: 650; padding: 14px 18px; border-radius: 10px; background: var(--accent-soft); color: var(--ink); }
+  .decisions h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--subtle); margin: 8px 0; }
+  .decision { background: var(--raised); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; }
+  .decision b { display: block; margin-bottom: 4px; }
+  .decision dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 14px; }
+  .decision dt { color: var(--subtle); }
+  .decision .src { margin-top: 6px; font-size: 12px; color: var(--subtle); }
+  .ideas { display: grid; gap: 12px; counter-reset: idea; padding: 0; list-style: none; }
+  .ideas li { counter-increment: idea; font-size: 18px; line-height: 1.4; display: grid; grid-template-columns: 32px 1fr; }
+  .ideas li::before { content: counter(idea); font: 600 14px var(--mono); color: var(--accent); padding-top: 3px; }
+
+  footer { border-top: 1px solid var(--line); padding: 12px 24px 16px; display: grid; gap: 12px; }
+  .bar { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+  .pill { position: relative; flex: 1 0 auto; min-width: 96px; padding: 8px 12px 10px; border-radius: 8px; background: var(--surface); color: var(--muted); font-size: 13px; text-align: left; white-space: nowrap; }
+  .pill.past { color: var(--ink); }
+  .pill.now { background: var(--accent); color: var(--canvas); font-weight: 600; }
+  .pill .dot { position: absolute; top: 6px; right: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--note); }
+  .pill .fill { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--canvas); opacity: .7; border-radius: 0 0 0 8px; }
+  .controls { display: flex; align-items: center; gap: 8px; }
+  .controls button { padding: 6px 12px; border-radius: 8px; background: var(--surface); }
+  .controls button:hover { background: var(--line); }
+  .controls .play { min-width: 92px; }
+  .controls select { font: inherit; color: inherit; background: var(--surface); border: 0; border-radius: 8px; padding: 6px 8px; }
+  .controls .keys { margin-left: auto; font-size: 12px; color: var(--subtle); }
+
+  .fade { animation: fade .25s ease-out; }
+  @keyframes fade { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .fade { animation: none; } .ln { transition: none; } }
+  @media (max-width: 860px) { main { grid-template-columns: 1fr; grid-template-rows: 1fr auto; } .code { border-right: 0; border-bottom: 1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><span class="where" id="where"></span></header>
+<main>
+  <section class="code" aria-label="Code">
+    <div class="path" id="path"></div>
+    <div class="scroll" id="scroll"><div class="lines" id="lines"></div></div>
+  </section>
+  <section class="stage" id="stage" aria-live="polite"></section>
+</main>
+<footer>
+  <nav class="bar" id="bar" aria-label="Stages"></nav>
+  <div class="controls">
+    <button id="prev" aria-label="Previous stage">◀ Prev</button>
+    <button id="play" class="play">▶ Play</button>
+    <button id="next" aria-label="Next stage">Next ▶</button>
+    <select id="speed" aria-label="Seconds per stage">
+      <option value="5">5s a stage</option>
+      <option value="8" selected>8s a stage</option>
+      <option value="12">12s a stage</option>
+    </select>
+    <span class="keys">← → step · space plays · 1–9 jump</span>
+  </div>
+</footer>
+<script id="explainer-data" type="application/json">/*__EXPLAINER_DATA__*/</script>
+<script>
+(() => {
+  const data = JSON.parse(document.getElementById("explainer-data").textContent);
+  const KEYWORDS = new Set(("and as assert async await break case catch class const continue def default del do elif else enum except export extends false " +
+    "finally for from func function global go if impl implements import in interface is lambda let match mut new nil none None nonlocal not null of or " +
+    "package pass private protected pub public raise readonly return self static struct super switch this throw true True False try type typeof var void " +
+    "while with yield").split(" "));
+  const HASH_COMMENTS = new Set(["py", "rb", "sh", "bash", "zsh", "yaml", "yml", "toml", "r", "pl", "ex", "exs"]);
+  const $ = (id) => document.getElementById(id);
+  const esc = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+  /** The slides in order: the overview (when the explainer names its ideas), then each stage. */
+  const slides = [...(data.ideas?.length ? [{ overview: true, name: "Overview" }] : []), ...data.stages];
+  let at = 0;
+  let timer = null;
+  let started = 0;
+
+  function highlight(line, language) {
+    const comment = HASH_COMMENTS.has(language) ? "#.*$" : "\\/\\/.*$";
+    const pattern = new RegExp(`(${comment})|("(?:[^"\\\\]|\\\\.)*"|'(?:[^'\\\\]|\\\\.)*'|\`(?:[^\`\\\\]|\\\\.)*\`)|\\b(\\d[\\d_.]*)\\b|\\b([A-Za-z_][A-Za-z0-9_]*)\\b`, "g");
+    let out = "";
+    let last = 0;
+    for (const match of line.matchAll(pattern)) {
+      out += esc(line.slice(last, match.index));
+      const [token, com, str, num, word] = match;
+      const kind = com ? "com" : str ? "str" : num ? "num" : KEYWORDS.has(word) ? "kw" : /^[A-Z][a-z]/.test(word ?? "") ? "ty" : "";
+      out += kind ? `<span class="${kind}">${esc(token)}</span>` : esc(token);
+      last = match.index + token.length;
+    }
+    return out + esc(line.slice(last));
+  }
+
+  function renderCode(slide) {
+    const lines = $("lines");
+    lines.className = "lines fade";
+    if (slide.overview || !slide.code) {
+      $("path").textContent = slide.overview ? data.title : slide.file ?? "";
+      lines.innerHTML = `<p class="empty">${esc(slide.overview ? data.summary ?? "" : "This stage has no code in the repo to show.")}</p>`;
+      return;
+    }
+    const { file, start, text, focus = [], notes = [], arrows = [], language } = slide.code;
+    $("path").textContent = `${file}:${start}–${start + text.length - 1}`;
+    const inFocus = (number) => focus.some(([from, to]) => number >= from && number <= to);
+    if (focus.length === 0) lines.classList.add("all-on");
+    lines.innerHTML = text.map((line, index) => {
+      const number = start + index;
+      const note = notes.filter((each) => each.line === number).map((each) => `<div class="note">${esc(each.text)}</div>`).join("");
+      return `<div class="ln${inFocus(number) ? " on" : ""}" data-line="${number}"><span></span><span class="no">${number}</span><span class="tx">${highlight(line, language)}</span></div>${note}`;
+    }).join("") + '<svg class="arrows" id="arrows"></svg>';
+    requestAnimationFrame(() => {
+      drawArrows(arrows);
+      const first = lines.querySelector(".ln.on");
+      if (first) $("scroll").scrollTo({ top: Math.max(0, first.offsetTop - 80), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  }
+
+  function drawArrows(arrows) {
+    const svg = $("arrows");
+    const y = (number) => { const row = $("lines").querySelector(`[data-line="${number}"]`); return row ? row.offsetTop + row.offsetHeight / 2 : null; };
+    svg.innerHTML = '<defs><marker id="head" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="currentColor" stroke="none" style="color: var(--accent)"/></marker></defs>' +
+      arrows.map(({ from, to, label }, index) => {
+        const a = y(from), b = y(to);
+        if (a === null || b === null) return "";
+        const reach = 10 + (index % 3) * 9;
+        const mid = (a + b) / 2;
+        return `<path d="M38,${a} C${38 - reach * 2},${a} ${38 - reach * 2},${b} 36,${b}" marker-end="url(#head)"/>` +
+          (label ? `<text x="${Math.max(1, 38 - reach * 2)}" y="${mid - 3}" text-anchor="start">${esc(label)}</text>` : "");
+      }).join("");
+  }
+
+  function renderStage(slide) {
+    const stage = $("stage");
+    stage.className = "stage fade";
+    if (slide.overview) {
+      stage.innerHTML = `<p class="count">Overview</p><h2>${esc(data.title)}</h2>` +
+        (data.question ? `<p class="detail">${esc(data.question)}</p>` : "") +
+        `<ol class="ideas">${data.ideas.map((idea) => `<li>${esc(idea)}</li>`).join("")}</ol>`;
+      return;
+    }
+    const number = data.stages.indexOf(slide) + 1;
+    const decisions = slide.decisions ?? [];
+    stage.innerHTML =
+      `<p class="count">Stage ${number} of ${data.stages.length}</p>` +
+      `<h2>${esc(slide.name)}</h2>` +
+      `<p class="file">${esc(slide.file)}</p>` +
+      `<p class="does">${esc(slide.does)}</p>` +
+      (slide.detail ? `<p class="detail">${esc(slide.detail)}</p>` : "") +
+      (slide.moment ? `<p class="moment">${esc(slide.moment)}</p>` : "") +
+      (decisions.length ? `<div class="decisions"><h3>Decisions and tradeoffs</h3>${decisions.map(renderDecision).join("")}</div>` : "");
+  }
+
+  function renderDecision({ title, chose, over, because, source }) {
+    return `<div class="decision"><b>${esc(title)}</b><dl>` +
+      `<dt>Chose</dt><dd>${esc(chose)}</dd>` +
+      (over ? `<dt>Over</dt><dd>${esc(over)}</dd>` : "") +
+      `<dt>Because</dt><dd>${esc(because)}</dd></dl>` +
+      (source ? `<p class="src">From ${esc(source)}</p>` : "") + "</div>";
+  }
+
+  function renderBar() {
+    $("bar").innerHTML = slides.map((slide, index) =>
+      `<button class="pill${index < at ? " past" : ""}${index === at ? " now" : ""}" data-at="${index}" aria-current="${index === at ? "step" : "false"}">` +
+      `${esc(slide.name)}${slide.decisions?.length ? '<span class="dot" title="Has decisions"></span>' : ""}<span class="fill"></span></button>`).join("");
+    $("bar").querySelector(".now")?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  function go(index) {
+    at = Math.max(0, Math.min(slides.length - 1, index));
+    const slide = slides[at];
+    renderCode(slide);
+    renderStage(slide);
+    renderBar();
+    history.replaceState(null, "", `#${at}`);
+    started = performance.now();
+  }
+
+  function tick(now) {
+    if (!timer) return;
+    const seconds = Number($("speed").value);
+    const progress = Math.min(1, (now - started) / (seconds * 1000));
+    const fill = $("bar").querySelector(".now .fill");
+    if (fill) fill.style.width = `${progress * 100}%`;
+    if (progress >= 1) {
+      if (at === slides.length - 1) return stop();
+      go(at + 1);
+    }
+    timer = requestAnimationFrame(tick);
+  }
+
+  function play() {
+    if (at === slides.length - 1) go(0);
+    started = performance.now();
+    $("play").textContent = "❚❚ Pause";
+    timer = requestAnimationFrame(tick);
+  }
+
+  function stop() {
+    cancelAnimationFrame(timer);
+    timer = null;
+    $("play").textContent = "▶ Play";
+    $("bar").querySelectorAll(".fill").forEach((fill) => { fill.style.width = "0"; });
+  }
+
+  document.title = data.title;
+  $("title").textContent = data.title;
+  $("where").textContent = [data.repo, data.commit].filter(Boolean).join(" @ ");
+  $("prev").onclick = () => { stop(); go(at - 1); };
+  $("next").onclick = () => { stop(); go(at + 1); };
+  $("play").onclick = () => (timer ? stop() : play());
+  $("bar").onclick = (event) => { const pill = event.target.closest(".pill"); if (pill) { stop(); go(Number(pill.dataset.at)); } };
+  document.addEventListener("keydown", (event) => {
+    if (event.target.closest("select")) return;
+    if (event.key === "ArrowRight") { stop(); go(at + 1); }
+    else if (event.key === "ArrowLeft") { stop(); go(at - 1); }
+    else if (event.key === " ") { event.preventDefault(); timer ? stop() : play(); }
+    else if (event.key === "Home") { stop(); go(0); }
+    else if (event.key === "End") { stop(); go(slides.length - 1); }
+    else if (/^[1-9]$/.test(event.key)) { stop(); go(Number(event.key) - 1); }
+  });
+  go(Number(location.hash.slice(1)) || 0);
+})();
+</script>
+</body>
+</html>
